@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; connect-src 'self' https://cdn.jsdelivr.net; img-src blob: data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; form-action 'none'; base-uri 'none'">
+<title>Tìm ảnh của bạn</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121110);--ink:light-dark(#161412,#f6f3ef);--soft:light-dark(#6a645d,#a8a19a);--fill:light-dark(#f3f1ee,#211f1d);--hot:#ff4a26;--hot-ink:#1c0702}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.12;letter-spacing:-.03em;font-weight:600;margin:0;text-wrap:balance}
+p{margin:0}.soft{color:var(--soft)}
+button,.btn{font:inherit;font-weight:500;border:0;border-radius:99px;min-height:48px;padding:0 24px;background:var(--fill);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.main{background:var(--hot);color:var(--hot-ink)}
+h2:focus{outline:0!important}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.start{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center;padding-block:32px;max-width:640px;margin:auto}
+form{display:flex;gap:8px;width:100%;max-width:400px}
+input[type=text]{flex:1;font:inherit;min-height:48px;border:0;border-radius:99px;padding:0 20px;background:var(--fill);color:var(--ink)}
+.face{position:relative;width:min(300px,68vw,44dvh);aspect-ratio:1;border-radius:50%;background:var(--hot);color:var(--hot-ink);display:grid;place-items:center;cursor:pointer;overflow:hidden;transition:transform .25s}
+.face:hover,.over .face{transform:scale(1.03)}
+.face:focus-within{outline:3px solid var(--ink);outline-offset:5px}
+.face svg{width:52%}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.busy .face::after{content:"";position:absolute;left:0;right:0;height:34%;background:linear-gradient(transparent,#ff4a26b0);border-bottom:2px solid #fff;animation:scan 1.3s ease-in-out infinite alternate}
+@keyframes scan{from{top:-30%}to{top:66%}}
+.err{color:light-dark(#b32105,#ff8a70);font-weight:500;min-height:1.55em}
+header{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:14px;padding-block:14px;max-width:1400px;margin:auto}
+header h2{font-size:clamp(18px,3vw,24px);line-height:1.25;letter-spacing:-.02em;font-weight:600;margin:0;flex:1}
+.chip{width:52px;height:52px;border-radius:50%;padding:0;min-height:0;flex:none;overflow:hidden}
+.chip canvas{width:100%;height:100%;display:block}
+.chip[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--hot)}
+#many{display:flex;gap:14px;align-items:center;flex-wrap:wrap;max-width:1400px;margin:0 auto 18px;padding:5px}
+main{max-width:1400px;margin:auto;padding-bottom:48px}
+h3{font-size:18px;font-weight:600;margin:36px 0 12px}
+.grid{display:flex;flex-wrap:wrap;gap:6px}
+.grid::after{content:"";flex:1e4 1 0}
+.grid button{padding:0;min-height:0;border-radius:6px;overflow:hidden;display:block}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.none{padding:16vh 0;text-align:center;display:grid;gap:10px;justify-items:center}
+dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0c0b0a;color:#fff}
+dialog[open]{display:flex;flex-direction:column}
+dialog img{flex:1;min-height:0;width:100%;object-fit:contain}
+.bar{display:flex;gap:8px;justify-content:center;align-items:center;padding:12px 12px max(12px,env(safe-area-inset-bottom))}
+.bar button{background:#2a2826;color:#fff;padding:0 18px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section class="start" id="login" hidden>
+  <h1>Tìm ảnh của bạn</h1>
+  <p class="soft">Nhập mã sự kiện ban tổ chức gửi cho bạn.</p>
+  <form id="form"><input id="pass" type="text" aria-label="Mã sự kiện" placeholder="Mã sự kiện" autocomplete="off" autocapitalize="none" spellcheck="false" required><button class="main" id="go">Vào</button></form>
+  <p class="err" id="loginErr" role="alert"></p>
+</section>
+
+<section class="start" id="pick" hidden>
+  <h1>Tìm ảnh có mặt bạn</h1>
+  <label class="face">
+    <input type="file" id="file" accept="image/*" aria-label="Chọn hoặc chụp ảnh khuôn mặt">
+    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M8 28V16a8 8 0 0 1 8-8h12M72 8h12a8 8 0 0 1 8 8v12M92 72v12a8 8 0 0 1-8 8H72M28 92H16a8 8 0 0 1-8-8V72M35 38v7M65 38v7M34 63c8 9 24 9 32 0"/></svg>
+    <img id="preview" alt="" hidden>
+  </label>
+  <p id="hint" role="status">Bấm vào hình tròn để chụp hoặc chọn một ảnh rõ mặt</p>
+  <p class="err" id="err" role="alert"></p>
+  <p class="soft" id="note"></p>
+</section>
+
+<section id="result" hidden>
+  <header><h2 id="title" tabindex="-1"></h2><button id="again" class="main">Tìm lại</button></header>
+  <div id="many" hidden><span class="soft">Chọn đúng mặt bạn:</span></div>
+  <main id="list"></main>
+</section>
+
+<dialog id="view" aria-label="Xem ảnh"><img id="large" alt="Ảnh đang xem"><div class="bar"><button id="prev">Trước</button><a class="btn main" id="down" target="_blank" rel="noopener">Tải ảnh gốc</a><button id="next">Sau</button><button id="close">Đóng</button></div></dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
